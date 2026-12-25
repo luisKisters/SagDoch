@@ -1,3 +1,5 @@
+<p align="center"><img src="public/icons/icon.svg" width="96" height="96" alt="SagDoch icon"></p>
+
 # SagDoch - Partyspiele PWA
 
 ![Website Deploy](https://deploy-badge.vercel.app/?url=http%3A%2F%2Fsagdoch.luiskisters.com&name=SagDoch)
