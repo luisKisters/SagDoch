@@ -19,6 +19,24 @@ export const TYPE_LABEL: Record<Pack["type"], string> = {
   only_dare: "Nur Pflicht",
 };
 
+// Reihenfolge wie in packs.csv (IndexedDB liefert nach id sortiert).
+const PACK_ORDER = [
+  "entspannt",
+  "bisschen-spicy",
+  "spicy-18",
+  "tiefgruendig",
+  "alk-kiffen",
+  "partyyyy",
+];
+const orderOf = (p: Pack) => {
+  const i = PACK_ORDER.indexOf(p.id);
+  return i === -1 ? PACK_ORDER.length : i;
+};
+export const sortPacks = (packs: Pack[]) =>
+  [...packs].sort(
+    (a, b) => orderOf(a) - orderOf(b) || a.name.localeCompare(b.name, "de")
+  );
+
 /** Ein:e Spieler:in ist fertig eingestellt, wenn beides bewusst gewählt wurde. */
 export const hasProfile = (p: Player) => !!p.gender && !!p.sexuality;
 

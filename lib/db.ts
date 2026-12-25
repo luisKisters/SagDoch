@@ -82,12 +82,15 @@ export interface Player {
   timestamp_added: Date;
 }
 
+/** "never" = Spruch für „Ich hab noch nie“, der Rest gehört zu Wahrheit oder Pflicht. */
+export type QuestionType = "truth" | "dare" | "never";
+
 export interface Question {
   id?: number; // Auto-incremented, bleibt für unveränderte Fragen über Inhalts-Updates stabil
   uid?: string; // Inhaltsstabile ID (Hash), aus content.json
 
   pack_name: string;
-  type: "truth" | "dare";
+  type: QuestionType;
   text_template: string;
   requires_target?: boolean; // NEW FIELD: 'true' if the text_template uses {targetPlayerName}
 }
@@ -123,8 +126,8 @@ interface TruthOrDareDBSchema extends DBSchema {
     value: Question;
     indexes: {
       pack_name: string;
-      type: "truth" | "dare";
-      pack_type: [string, "truth" | "dare"];
+      type: QuestionType;
+      pack_type: [string, QuestionType];
     };
   };
   packs: {
@@ -538,7 +541,7 @@ export async function deleteAllPlayers(): Promise<void> {
  */
 export async function getQuestionsForPack(
   packName: string,
-  type: "truth" | "dare"
+  type: QuestionType
 ): Promise<Question[]> {
   const db = await getDB();
   return db.getAllFromIndex("questions", "pack_type", [packName, type]);
@@ -594,6 +597,16 @@ export async function getAllPacks(
     return allPacks;
   }
   return allPacks.filter((pack) => !pack.is_hidden);
+}
+
+/** Alle sichtbaren Packs, die Sprüche für „Ich hab noch nie“ haben. */
+export async function getNeverPacks(): Promise<Pack[]> {
+  const db = await getDB();
+  const packs = await getAllPacks();
+  const counts = await Promise.all(
+    packs.map((p) => db.countFromIndex("questions", "pack_type", [p.name, "never"]))
+  );
+  return packs.filter((_, i) => counts[i] > 0);
 }
 
 /**
