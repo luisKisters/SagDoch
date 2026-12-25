@@ -66,7 +66,7 @@ function PacksScreen() {
 
   const select = (pack: Pack) => {
     setSelected(pack.name);
-    saveGameSession({ pack_name: pack.name });
+    saveGameSession({ pack_name: pack.name }, { played: false });
   };
 
   const submitCode = async () => {

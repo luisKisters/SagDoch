@@ -200,17 +200,19 @@ export function recordShown(
   }
 }
 
-/** Neues Spiel: Verlauf löschen. */
+/** Neues Spiel Wahrheit oder Pflicht: Verlauf löschen. Der von „Ich hab noch nie“ bleibt. */
 export function resetShownHistory(): void {
+  const isOurs = (k: string) =>
+    k === TARGETS_KEY || (k.startsWith(SEEN_PREFIX) && !k.endsWith("|never"));
   try {
     const drop: string[] = [];
     for (let i = 0; i < sessionStorage.length; i++) {
       const k = sessionStorage.key(i);
-      if (k && (k.startsWith(SEEN_PREFIX) || k === TARGETS_KEY)) drop.push(k);
+      if (k && isOurs(k)) drop.push(k);
     }
     drop.forEach((k) => sessionStorage.removeItem(k));
   } catch {}
-  memory.clear();
+  for (const k of [...memory.keys()]) if (isOurs(k)) memory.delete(k);
 }
 
 // ---------------------------------------------------------------------------

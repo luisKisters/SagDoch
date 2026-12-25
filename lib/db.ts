@@ -304,7 +304,15 @@ async function initDB(): Promise<IDBPDatabase<TruthOrDareDBSchema>> {
 // ---------------------------------------------------------------------------
 
 async function fetchContent(): Promise<Content> {
-  const response = await fetch(CONTENT_URL);
+  const content = await loadContent(CONTENT_URL);
+  if (!CONTENT_VERSION || content.version === CONTENT_VERSION) return content;
+  // Direkt nach einem Deploy antwortet noch der alte Service Worker aus seinem Precache.
+  // Mit ?v= passt die URL dort nicht, die Anfrage geht also ins Netz.
+  return loadContent(`${CONTENT_URL}?v=${CONTENT_VERSION}`).catch(() => content);
+}
+
+async function loadContent(url: string): Promise<Content> {
+  const response = await fetch(url);
   if (!response.ok) {
     throw new Error(`${CONTENT_URL}: HTTP ${response.status}`);
   }
@@ -768,12 +776,19 @@ export function getGameSession(): GameSession {
   }
 }
 
-/** Mergt `patch` in den Spielstand, speichert und gibt ihn zurück. */
-export function saveGameSession(patch: Partial<GameSession>): GameSession {
+/**
+ * Mergt `patch` in den Spielstand, speichert und gibt ihn zurück.
+ * `played: false`, wenn nur etwas vorgemerkt wird: dann zählt es nicht als zuletzt gespielt.
+ */
+export function saveGameSession(
+  patch: Partial<GameSession>,
+  { played = true } = {}
+): GameSession {
+  const current = getGameSession();
   const next: GameSession = {
-    ...getGameSession(),
+    ...current,
     ...patch,
-    updated_at: Date.now(),
+    updated_at: played ? Date.now() : current.updated_at,
   };
   if (typeof window !== "undefined") {
     try {
