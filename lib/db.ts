@@ -82,12 +82,15 @@ export interface Player {
   timestamp_added: Date;
 }
 
+/** "never" = Spruch für „Ich hab noch nie“, der Rest gehört zu Wahrheit oder Pflicht. */
+export type QuestionType = "truth" | "dare" | "never";
+
 export interface Question {
   id?: number; // Auto-incremented, bleibt für unveränderte Fragen über Inhalts-Updates stabil
   uid?: string; // Inhaltsstabile ID (Hash), aus content.json
 
   pack_name: string;
-  type: "truth" | "dare";
+  type: QuestionType;
   text_template: string;
   requires_target?: boolean; // NEW FIELD: 'true' if the text_template uses {targetPlayerName}
 }
@@ -123,8 +126,8 @@ interface TruthOrDareDBSchema extends DBSchema {
     value: Question;
     indexes: {
       pack_name: string;
-      type: "truth" | "dare";
-      pack_type: [string, "truth" | "dare"];
+      type: QuestionType;
+      pack_type: [string, QuestionType];
     };
   };
   packs: {
@@ -301,7 +304,15 @@ async function initDB(): Promise<IDBPDatabase<TruthOrDareDBSchema>> {
 // ---------------------------------------------------------------------------
 
 async function fetchContent(): Promise<Content> {
-  const response = await fetch(CONTENT_URL);
+  const content = await loadContent(CONTENT_URL);
+  if (!CONTENT_VERSION || content.version === CONTENT_VERSION) return content;
+  // Direkt nach einem Deploy antwortet noch der alte Service Worker aus seinem Precache.
+  // Mit ?v= passt die URL dort nicht, die Anfrage geht also ins Netz.
+  return loadContent(`${CONTENT_URL}?v=${CONTENT_VERSION}`).catch(() => content);
+}
+
+async function loadContent(url: string): Promise<Content> {
+  const response = await fetch(url);
   if (!response.ok) {
     throw new Error(`${CONTENT_URL}: HTTP ${response.status}`);
   }
@@ -538,7 +549,7 @@ export async function deleteAllPlayers(): Promise<void> {
  */
 export async function getQuestionsForPack(
   packName: string,
-  type: "truth" | "dare"
+  type: QuestionType
 ): Promise<Question[]> {
   const db = await getDB();
   return db.getAllFromIndex("questions", "pack_type", [packName, type]);
@@ -594,6 +605,16 @@ export async function getAllPacks(
     return allPacks;
   }
   return allPacks.filter((pack) => !pack.is_hidden);
+}
+
+/** Alle sichtbaren Packs, die Sprüche für „Ich hab noch nie“ haben. */
+export async function getNeverPacks(): Promise<Pack[]> {
+  const db = await getDB();
+  const packs = await getAllPacks();
+  const counts = await Promise.all(
+    packs.map((p) => db.countFromIndex("questions", "pack_type", [p.name, "never"]))
+  );
+  return packs.filter((_, i) => counts[i] > 0);
 }
 
 /**
@@ -755,12 +776,19 @@ export function getGameSession(): GameSession {
   }
 }
 
-/** Mergt `patch` in den Spielstand, speichert und gibt ihn zurück. */
-export function saveGameSession(patch: Partial<GameSession>): GameSession {
+/**
+ * Mergt `patch` in den Spielstand, speichert und gibt ihn zurück.
+ * `played: false`, wenn nur etwas vorgemerkt wird: dann zählt es nicht als zuletzt gespielt.
+ */
+export function saveGameSession(
+  patch: Partial<GameSession>,
+  { played = true } = {}
+): GameSession {
+  const current = getGameSession();
   const next: GameSession = {
-    ...getGameSession(),
+    ...current,
     ...patch,
-    updated_at: Date.now(),
+    updated_at: played ? Date.now() : current.updated_at,
   };
   if (typeof window !== "undefined") {
     try {

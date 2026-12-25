@@ -4,7 +4,7 @@
  */
 import assert from "node:assert/strict";
 import { buildContent } from "./content";
-import { pickTask, renderTemplate } from "../lib/task";
+import { pickFresh, pickTask, renderTemplate, splitStatement } from "../lib/task";
 import type { Player, Question } from "../lib/db";
 
 const origLog = console.log;
@@ -12,7 +12,7 @@ console.log = () => {}; // lib/targeting loggt jede Wahl
 const { content, errors } = buildContent();
 assert.equal(errors.length, 0, errors.join("\n"));
 
-const pool = (pack: string, type: "truth" | "dare"): Question[] =>
+const pool = (pack: string, type: Question["type"]): Question[] =>
   content.questions
     .filter((q) => q.pack_name === pack && q.type === type)
     .map((q, i) => ({ ...q, id: i + 1 }));
@@ -132,6 +132,24 @@ const ok = (cond: unknown, msg: string) => { checks++; assert.ok(cond, msg); };
         ok(!/\{\w+\}/.test(text), `Platzhalter übrig: ${text}`);
       }
     }
+  }
+}
+
+// 8. „Ich hab noch nie“: jedes sichtbare Pack hat Sprüche, keine Wiederholung pro Runde, Überschrift trennbar
+{
+  for (const pack of content.packs.filter((p) => !p.is_hidden)) {
+    const qs = pool(pack.name, "never");
+    ok(qs.length >= 20, `${pack.name}: nur ${qs.length} Sprüche`);
+    let seen: string[] = [];
+    for (let i = 0; i < qs.length; i++) {
+      const r = pickFresh(qs, seen);
+      ok(!r.newLap && !seen.includes(r.question.uid!), `${pack.name}: Wiederholung bei Spruch ${i}`);
+      seen = [r.question.uid!, ...seen];
+      const { head, rest } = splitStatement(r.question.text_template);
+      ok(`${head} ${rest}` === r.question.text_template, `nicht trennbar: ${r.question.text_template}`);
+    }
+    const lap = pickFresh(qs, seen);
+    ok(lap.newLap && lap.question.uid !== seen[0], `${pack.name}: neue Runde`);
   }
 }
 

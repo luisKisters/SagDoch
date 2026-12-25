@@ -29,13 +29,14 @@ Alle anderen Varianten im Picker sind nur Referenz und werden nicht gebaut. Wo d
 
 ## Screens
 
-- **Start:** oben „Wahrheit oder Pflicht“ (tippbar), unten „Ich hab noch nie“ ausgegraut „kommt bald“, Weiter = „Spielen“.
+- **Start:** oben „Wahrheit oder Pflicht“, unten „Ich hab noch nie“, beide tippbar. Weiter = „Spielen“ (Wahrheit oder Pflicht) oder „Weiterspielen“ (das zuletzt gespielte offene Spiel).
 - **Spieler:** Namensfeld unter dem Titel, darunter die Liste, **neueste zuerst** (neuer Name erscheint direkt unter dem Feld, gleitet rein). Mint: Anzahl groß plus Hinweis. Weiter erst aktiv, wenn mind. 2 Leute und alle eingestellt sind.
 - **Gender und Orientierung (inline):** nach Enter klappt unter dem neuen Namen „Name ist…“ mit allen Optionen auf, danach „Name steht auf…“. **Nichts vorausgewählt, nie durchschalten.** Optionen alphabetisch (Divers, Männlich, Weiblich / Ace, Bi, Hetero, Homo, Pan). Ungesetzt = gestrichelter Knopf „Gender wählen“ / „Steht auf…“. Danach ist die Tastatur wieder offen.
 - **Packs:** oben groß das gewählte Pack mit Beschreibung, unten die Liste in Mint. Alle Packs frei, keine Schlösser, kein Freischalten.
 - **Wer ist dran:** erst dunkler Screen „Wer ist dran?“, Namen rollen langsamer werdend durch, rasten in Mint ein, fliegen in den Titel. Erst dann erscheinen Wahrheit und Pflicht.
 - **Zufall:** Wahrheit und Pflicht leuchten abwechselnd auf, immer langsamer, eins bleibt stehen, pulsiert, öffnet.
 - **Aufgabe:** oben „Wahrheit“/„Pflicht“ plus Frage, Namen fett, Zielperson unterstrichen. Mint: Zeile „Andere Frage“ plus Pack · Runde. Weiter = nächste Person.
+- **Ich hab noch nie:** ohne Namen, vom Start direkt zu den Packs. Titel = Pack, oben der Spruch: Anfang bis „noch nie“ wie „Wahrheit“ groß, der Rest wie die Frage. Mint: die Regel. Weiter = nächster Spruch. Pause ohne „Spieler ändern“.
 - **Pause:** oben „Pause“ mit Info (wer dran, Pack, Runde, wird gespeichert). Mint: Zeilen „Spieler ändern“, „Pack wechseln“, „Spiel beenden“. Weiter = „Weiterspielen“. Spiel bleibt gespeichert und lässt sich fortsetzen.
 
 ## Bewegung

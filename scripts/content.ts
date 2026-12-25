@@ -18,6 +18,7 @@ import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import Papa from "papaparse";
+import { NEVER_PATTERN } from "../lib/never-pattern";
 
 export interface ContentPack {
   id: string;
@@ -34,7 +35,7 @@ export interface ContentQuestion {
   /** Inhaltsstabile ID (Hash aus Pack, Typ, Ziel-Flag, Text). Bleibt über Re-Importe gleich. */
   uid: string;
   pack_name: string;
-  type: "truth" | "dare";
+  type: "truth" | "dare" | "never";
   text_template: string;
   requires_target: boolean;
 }
@@ -119,7 +120,9 @@ export function buildContent(rootDir: string = process.cwd()): BuildResult {
     const requires_target = row.requires_target?.trim() === "true";
 
     if (!packNames.has(pack_name)) errors.push(`questions.csv Zeile ${line}: Pack "${pack_name}" existiert nicht in packs.csv`);
-    if (type !== "truth" && type !== "dare") errors.push(`questions.csv Zeile ${line}: type "${type}" ist weder truth noch dare`);
+    if (type !== "truth" && type !== "dare" && type !== "never") errors.push(`questions.csv Zeile ${line}: type "${type}" ist weder truth, dare noch never`);
+    if (type === "never" && !NEVER_PATTERN.test(text_template)) errors.push(`questions.csv Zeile ${line}: Spruch muss „Ich … noch nie … .“ sein`);
+    if (type === "never" && /\{\w+\}/.test(text_template)) errors.push(`questions.csv Zeile ${line}: Spruch darf keinen Platzhalter haben`);
     if (text_template.trim() === "") errors.push(`questions.csv Zeile ${line}: leerer Text`);
 
     const unknown = [...text_template.matchAll(/\{(\w+)\}/g)]
