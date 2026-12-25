@@ -10,6 +10,8 @@ const compat = new FlatCompat({
 });
 
 const eslintConfig = [
+  // Generierte Dateien (Build, Service Worker)
+  { ignores: [".next/**", "out/**", "build/**", "public/sw*", "public/swe-worker*", "next-env.d.ts"] },
   ...compat.extends("next/core-web-vitals", "next/typescript"),
   {
     rules: {
@@ -17,6 +19,11 @@ const eslintConfig = [
       "@typescript-eslint/no-explicit-any": "off",
       "react/no-unescaped-entities": "off",
     },
+  },
+  {
+    // Icon-Skripte laufen direkt mit Node als CommonJS
+    files: ["scripts/*.js"],
+    rules: { "@typescript-eslint/no-require-imports": "off" },
   },
 ];
 
