@@ -1,3 +1,5 @@
+import { randomUUID } from "node:crypto";
+import { readdirSync } from "node:fs";
 import withSerwistInit from "@serwist/next";
 import { buildContent, writeContent } from "./scripts/content";
 
@@ -15,6 +17,13 @@ if (!isServe) {
   contentVersion = writeContent(content);
 }
 
+// Alle Spielscreens (app/**/page.tsx ohne Landingpage) kommen beim ersten Besuch in den Precache.
+// Sonst sind offline nur die Screens da, die schon einmal online geöffnet waren.
+const gamePages = readdirSync("app", { recursive: true, encoding: "utf-8" })
+  .map((file) => `/${file.replaceAll("\\", "/")}`)
+  .filter((file) => file.endsWith("/page.tsx") && !file.startsWith("/(landing)/"))
+  .map((file) => file.slice(0, -"/page.tsx".length));
+
 const withSerwist = withSerwistInit({
   swSrc: "app/sw.ts",
   swDest: "public/sw.js",
@@ -23,6 +32,17 @@ const withSerwist = withSerwistInit({
   // Nur das, was die App offline braucht. Die Screenshots (2 MB, nur für den Install-Dialog im Manifest)
   // und Template-SVGs sollen beim ersten Start nicht gegen Fragen und App-Code um Bandbreite konkurrieren.
   globPublicPatterns: ["data/**/*", "icons/**/*", "manifest.json", "favicon.ico"],
+  // Neue Revision pro Build, weil das HTML auf die Dateinamen genau dieses Builds zeigt.
+  // Nicht über additionalPrecacheEntries: das würde globPublicPatterns abschalten.
+  manifestTransforms: [
+    (entries) => ({
+      manifest: [
+        ...entries,
+        ...gamePages.map((url) => ({ url, revision: randomUUID(), size: 0 })),
+      ],
+      warnings: [],
+    }),
+  ],
 });
 
 /** @type {import('next').NextConfig} */

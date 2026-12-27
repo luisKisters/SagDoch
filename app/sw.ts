@@ -17,6 +17,10 @@ declare const self: ServiceWorkerGlobalScope;
 
 const serwist = new Serwist({
   precacheEntries: self.__SW_MANIFEST,
+  precacheOptions: {
+    // /setup/packs?from=pause ist dieselbe Seite wie /setup/packs
+    ignoreURLParametersMatching: [/^from$/, /^utm_/],
+  },
   skipWaiting: true,
   clientsClaim: true,
   navigationPreload: true, // Consider if this is needed for V1 based on app shell strategy
