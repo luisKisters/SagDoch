@@ -663,7 +663,7 @@ Partyyyy,dare,"{playerName}, mach mit {targetPlayerName} einen Gruppen-Jubelschr
 36. BST: Verbundenheit,dare,"{playerName}, mache mit {targetPlayerName} einen Plan, wie ihr nach der BST in Kontakt bleiben könnt.",true
 36. BST: Verbundenheit,dare,"{playerName}, erzähle {targetPlayerName}, welche positive Eigenschaft du an ihm/ihr besonders bewunderst.",true
 36. BST: Verbundenheit,dare,"{playerName}, bedanke dich bei {targetPlayerName} für etwas Bestimmtes, das er/sie getan oder gesagt hat.",true
-36. BST: Verbundenheit,dare,"{playerName}, schaut euch 15 Sekunden lang an und versucht, die Emotionen des anderen zu 'lesen', dann sprecht darüber.",true
+36. BST: Verbundenheit,dare,"{playerName} und {targetPlayerName}, schaut euch 15 Sekunden lang an und versucht, die Emotionen des anderen zu 'lesen', dann sprecht darüber.",true
 36. BST: Verbundenheit,dare,"{playerName}, finde drei Dinge, die dich und {targetPlayerName} verbinden, und teile sie.",true
 36. BST: Verbundenheit,dare,"{playerName}, male {targetPlayerName} ein kleines Bild, das eure Verbindung symbolisiert.",true
 36. BST: Verbundenheit,dare,"{playerName}, schenke {targetPlayerName} einen kleinen Gegenstand (z.B. einen Stein, eine Feder) als Symbol eurer Verbundenheit.",true

@@ -74,6 +74,9 @@ function PlayersScreen() {
       // Enter im leeren Feld = Weiter
       return ready ? goNext() : blocked();
     }
+    if (players.some((p) => p.name.toLowerCase() === name.toLowerCase())) {
+      return showToast(`${name} gibt es schon`);
+    }
     try {
       const id = await addPlayer({ name, gender: "", sexuality: "" });
       const player: Player = {
@@ -207,9 +210,11 @@ function PlayersScreen() {
               Spieler:innen{players.length < 2 ? " · mindestens 2" : ""}
             </div>
             <div className="sd-hint" style={{ maxWidth: 300 }}>
-              {loaded && players.length >= 2 && !ready
-                ? "Bei allen noch Gender und Orientierung wählen"
-                : "Enter im leeren Feld geht weiter"}
+              {ready
+                ? "Enter im leeren Feld geht weiter"
+                : loaded && players.length >= 2
+                  ? "Bei allen noch Gender und Orientierung wählen"
+                  : ""}
             </div>
           </div>
         </div>

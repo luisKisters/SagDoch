@@ -66,7 +66,8 @@ function PacksScreen() {
 
   const select = (pack: Pack) => {
     setSelected(pack.name);
-    saveGameSession({ pack_name: pack.name }, { played: false });
+    // Im laufenden Spiel zählt die Wahl erst mit „Los“, Zurück ändert nichts.
+    if (!fromPause) saveGameSession({ pack_name: pack.name }, { played: false });
   };
 
   const submitCode = async () => {
@@ -128,7 +129,7 @@ function PacksScreen() {
         onStart={start}
         back={{
           label: "Zurück",
-          href: fromPause ? "/setup/players?from=pause" : "/setup/players",
+          href: fromPause ? "/pause" : "/setup/players",
         }}
         watch={packs.length + (showCode ? 1 : 0)}
       >

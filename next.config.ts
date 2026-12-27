@@ -28,7 +28,8 @@ const withSerwist = withSerwistInit({
   swSrc: "app/sw.ts",
   swDest: "public/sw.js",
   cacheOnNavigation: true,
-  reloadOnOnline: true,
+  // Das Spiel läuft offline. Ein Neuladen, sobald das Netz zurück ist, würde nur mitten im Zug stören.
+  reloadOnOnline: false,
   // Nur das, was die App offline braucht. Die Screenshots (2 MB, nur für den Install-Dialog im Manifest)
   // und Template-SVGs sollen beim ersten Start nicht gegen Fragen und App-Code um Bandbreite konkurrieren.
   globPublicPatterns: ["data/**/*", "icons/**/*", "manifest.json", "favicon.ico"],

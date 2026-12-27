@@ -20,12 +20,12 @@ export default function PausePage() {
       const s = getGameSession();
       if (!alive) return;
       const cur = players.find((p) => p.id === s.current_player_id);
-      if (!s.playing || !cur) {
+      if (!s.playing) {
         router.replace("/spielen");
         return;
       }
       setInfo(
-        `${cur.name} ist dran · ${s.pack_name} · Runde ${roundOf(s.turns_played, players.length)}`
+        `${cur ? `${cur.name} ist dran · ` : ""}${s.pack_name} · Runde ${roundOf(s.turns_played, players.length)}`
       );
     })().catch(() => router.replace("/spielen"));
     return () => {

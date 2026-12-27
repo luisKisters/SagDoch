@@ -25,6 +25,15 @@ const serwist = new Serwist({
   clientsClaim: true,
   navigationPreload: true, // Consider if this is needed for V1 based on app shell strategy
   runtimeCaching: defaultCache, // Start with default caching; customize as needed for V1 assets
+  // Offline ist die Landingpage nicht da. Statt der Fehlerseite des Browsers kommt der Startscreen.
+  fallbacks: {
+    entries: [
+      {
+        url: "/spielen",
+        matcher: ({ request }) => request.destination === "document",
+      },
+    ],
+  },
 });
 
 serwist.addEventListeners();

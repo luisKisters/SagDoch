@@ -32,6 +32,7 @@ export default function PlayPage() {
   const [revealing, setRevealing] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   const busy = useRef(false);
+  const randomTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   const titleRef = useRef<HTMLSpanElement>(null);
   const nameRef = useRef<HTMLDivElement>(null);
@@ -47,7 +48,13 @@ export default function PlayPage() {
     clearTimeout(toastTimer.current);
     toastTimer.current = setTimeout(() => setToast(null), 1900);
   }, []);
-  useEffect(() => () => clearTimeout(toastTimer.current), []);
+  useEffect(
+    () => () => {
+      clearTimeout(toastTimer.current);
+      clearTimeout(randomTimer.current); // Pause während „Zufall“ bleibt Pause
+    },
+    []
+  );
 
   // ---- Laden + Spielstand prüfen ----
   useEffect(() => {
@@ -62,16 +69,17 @@ export default function PlayPage() {
           router.replace("/setup/players");
           return;
         }
-        if (session.phase === "task" && session.task) {
+        let cur = list.find((p) => p.id === session.current_player_id);
+        // Nur mit Person: /game/task schickt sonst wieder hierher, endlos.
+        if (cur && session.phase === "task" && session.task) {
           router.replace("/game/task");
           return;
         }
-        let cur = list.find((p) => p.id === session.current_player_id);
         let phase = session.phase;
         if (!cur) {
           cur = list[0];
           phase = "reveal";
-          saveGameSession({ current_player_id: cur.id ?? null, phase });
+          saveGameSession({ current_player_id: cur.id ?? null, phase, task: null });
         }
         const packs = await getAllPacks(true).catch(() => [] as Pack[]);
         if (!alive) return;
@@ -271,11 +279,11 @@ export default function PlayPage() {
       els[on]!.classList.remove("sd-dim");
       els[1 - on]!.classList.add("sd-dim");
       if (n < steps) {
-        setTimeout(flip, 70 + Math.pow(n / steps, 2.2) * 330);
+        randomTimer.current = setTimeout(flip, 70 + Math.pow(n / steps, 2.2) * 330);
         return;
       }
       els[on]!.classList.add("sd-win");
-      setTimeout(() => {
+      randomTimer.current = setTimeout(() => {
         busy.current = false;
         choose(winner);
       }, 650);
