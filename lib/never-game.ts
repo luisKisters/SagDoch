@@ -24,8 +24,12 @@ const EMPTY: NeverSession = {
   updated_at: 0,
 };
 
+/** Letzter Stand, falls der Browser das Speichern verweigert. Hält bis zum Neuladen. */
+let unsaved: NeverSession | null = null;
+
 export function getNeverSession(): NeverSession {
   if (typeof window === "undefined") return { ...EMPTY };
+  if (unsaved) return { ...unsaved };
   try {
     const raw = window.localStorage.getItem(KEY);
     return raw ? { ...EMPTY, ...JSON.parse(raw) } : { ...EMPTY };
@@ -42,7 +46,9 @@ export function saveNeverSession(patch: Partial<NeverSession>): NeverSession {
   };
   try {
     window.localStorage.setItem(KEY, JSON.stringify(next));
+    unsaved = null;
   } catch (error) {
+    unsaved = next;
     console.error("Could not save never session:", error);
   }
   return next;
