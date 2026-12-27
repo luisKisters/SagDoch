@@ -670,3 +670,243 @@ Partyyyy,dare,"{playerName}, mach mit {targetPlayerName} einen Gruppen-Jubelschr
 36. BST: Verbundenheit,dare,"{playerName}, singt zusammen mit {targetPlayerName} ein kurzes, bekanntes Lied über Freundschaft.",true
 36. BST: Verbundenheit,dare,"{playerName}, halte eine kurze Rede (30 Sek.) darüber, warum {targetPlayerName} ein wichtiger Teil dieser Gemeinschaft ist.",true
 36. BST: Verbundenheit,dare,"{playerName}, erstelle mit {targetPlayerName} einen gemeinsamen 'Verbundenheits-Gruß' (wie einen speziellen Handschlag).",true
+Entspannt,never,"Ich hab noch nie so getan, als hätte ich eine Nachricht nicht gesehen.",false
+Entspannt,never,"Ich bin noch nie in der Bahn eingeschlafen und zu weit gefahren.",false
+Entspannt,never,"Ich hab noch nie jemandem zurückgewinkt, der eigentlich die Person hinter mir gemeint hat.",false
+Entspannt,never,"Ich hab noch nie einen Kaktus sterben lassen.",false
+Entspannt,never,"Ich bin noch nie gegen eine Glastür gelaufen.",false
+Entspannt,never,"Ich hab noch nie im Supermarkt aus Versehen einen fremden Einkaufswagen weggeschoben.",false
+Entspannt,never,"Ich hab noch nie einen Kuchen gebacken, der in der Mitte noch roh war.",false
+Entspannt,never,"Ich hab noch nie einen Namen vergessen, zwei Sekunden nachdem ich ihn gehört hab.",false
+Entspannt,never,"Ich hab noch nie „Ihnen auch“ gesagt, als mir die Bedienung „Guten Appetit“ gewünscht hat.",false
+Entspannt,never,"Ich hab noch nie eine Sprachnachricht verschickt, die länger als fünf Minuten war.",false
+Entspannt,never,"Ich hab noch nie aus Versehen Salz statt Zucker in etwas getan.",false
+Entspannt,never,"Ich bin noch nie im Schlafanzug zum Bäcker gegangen.",false
+Entspannt,never,"Ich hab noch nie ein Paket für die Nachbarn angenommen und es wochenlang vergessen.",false
+Entspannt,never,"Ich hab noch nie ein Möbelstück aufgebaut und am Ende Schrauben übrig gehabt.",false
+Entspannt,never,"Ich hab noch nie bei einem Animationsfilm geweint.",false
+Entspannt,never,"Ich hab noch nie einen Geburtstagsgruß erst am nächsten Tag geschickt.",false
+Entspannt,never,"Ich hab noch nie mit meinen Zimmerpflanzen geredet.",false
+Entspannt,never,"Ich hab noch nie einen Songtext jahrelang falsch mitgesungen.",false
+Entspannt,never,"Ich hab noch nie heimlich etwas gegessen, das jemand anderes in den Kühlschrank gestellt hat.",false
+Entspannt,never,"Ich hab noch nie eine Mail an die falsche Person geschickt.",false
+Entspannt,never,"Ich hab noch nie erst an der Kasse gemerkt, dass mein Portemonnaie zu Hause liegt.",false
+Entspannt,never,"Ich hab noch nie so getan, als würde ich telefonieren, um einem Gespräch auszuweichen.",false
+Entspannt,never,"Ich hab noch nie absichtlich ein Brettspiel gegen ein Kind verloren.",false
+Entspannt,never,"Ich hab noch nie meine Sonnenbrille gesucht, während sie auf meinem Kopf saß.",false
+Entspannt,never,"Ich hab noch nie einen Zug verpasst, weil ich am falschen Gleis stand.",false
+Entspannt,never,"Ich hab noch nie in einem Videocall vergessen, dass mein Mikro an ist.",false
+Entspannt,never,"Ich hab noch nie einem fremden Hund auf der Straße Hallo gesagt.",false
+Entspannt,never,"Ich hab noch nie eine Pizza mit Ananas bestellt.",false
+Entspannt,never,"Ich hab noch nie ein Buch nur wegen des Covers gekauft.",false
+Entspannt,never,"Ich hab noch nie das Ende eines Films nachgelesen, bevor ich ihn gesehen hab.",false
+Entspannt,never,"Ich hab noch nie eine Stunde in der Warteschleife einer Hotline gehangen.",false
+Entspannt,never,"Ich hab noch nie Essen bestellt, obwohl der Kühlschrank voll war.",false
+Entspannt,never,"Ich bin noch nie vor einer Spinne aus dem Zimmer geflüchtet.",false
+Entspannt,never,"Ich hab noch nie laut mit mir selbst geredet und dann gemerkt, dass jemand zuhört.",false
+Entspannt,never,"Ich hab noch nie ein Geschenk weiterverschenkt.",false
+Entspannt,never,"Ich hab noch nie ein Foto von meinem Essen gepostet.",false
+Entspannt,never,"Ich hab mich noch nie in einem Möbelhaus verlaufen.",false
+Entspannt,never,"Ich hab noch nie unter der Dusche ein ganzes Konzert gegeben.",false
+Entspannt,never,"Ich hab noch nie im Café einen falschen Namen angegeben, damit es schneller geht.",false
+Entspannt,never,"Ich hab mir noch nie selbst die Haare geschnitten.",false
+Bisschen Spicy,never,"Ich hab noch nie das Profil von meinem Crush bis zum allerersten Post durchgescrollt.",false
+Bisschen Spicy,never,"Ich hab noch nie aus Versehen ein uraltes Foto von jemandem gelikt.",false
+Bisschen Spicy,never,"Ich hab noch nie eine Lästernachricht genau an die Person geschickt, um die es ging.",false
+Bisschen Spicy,never,"Ich hab mich noch nie in den Crush von jemandem aus meinem Freundeskreis verknallt.",false
+Bisschen Spicy,never,"Ich hab noch nie einem Crush anonym etwas zum Valentinstag geschickt.",false
+Bisschen Spicy,never,"Ich hab noch nie ein Date abgesagt, weil mir das Wetter zu schlecht war.",false
+Bisschen Spicy,never,"Ich hab noch nie jemanden nach dem dritten Date geghostet.",false
+Bisschen Spicy,never,"Ich bin noch nie bei einem Date versetzt worden.",false
+Bisschen Spicy,never,"Ich hab noch nie in der Bahn heimlich die Nachrichten der Person neben mir mitgelesen.",false
+Bisschen Spicy,never,"Ich hab noch nie für eine Lehrerin oder einen Lehrer geschwärmt.",false
+Bisschen Spicy,never,"Ich hab noch nie eine Dating-App installiert und nach einer Stunde wieder gelöscht.",false
+Bisschen Spicy,never,"Ich hab noch nie einen Crush unter falschem Namen im Handy gespeichert.",false
+Bisschen Spicy,never,"Ich hab noch nie dreimal das Outfit gewechselt, nur weil eine bestimmte Person auch kommt.",false
+Bisschen Spicy,never,"Ich hab noch nie vor dem Spiegel geübt, was ich jemandem sagen will.",false
+Bisschen Spicy,never,"Ich hab noch nie eine Lehrkraft aus Versehen Mama oder Papa genannt.",false
+Bisschen Spicy,never,"Ich hab noch nie eine Story nur gepostet, damit eine bestimmte Person sie sieht.",false
+Bisschen Spicy,never,"Ich hab noch nie eine Unterschrift meiner Eltern gefälscht.",false
+Bisschen Spicy,never,"Ich hab noch nie „Bin gleich da“ geschrieben, während ich noch im Bett lag.",false
+Bisschen Spicy,never,"Ich hab mich noch nie in eine Stimme verknallt, bevor ich das Gesicht dazu kannte.",false
+Bisschen Spicy,never,"Ich hab noch nie einen Zettel mit „Willst du mit mir gehen?“ geschrieben.",false
+Bisschen Spicy,never,"Ich hab noch nie nachts um drei eine alte Flamme angeschrieben.",false
+Bisschen Spicy,never,"Ich hab noch nie bei einem Date so getan, als würde ich die Lieblingsband der anderen Person kennen.",false
+Bisschen Spicy,never,"Ich hab noch nie jemanden online gestalkt, bis ich bei den Urlaubsfotos der Tante war.",false
+Bisschen Spicy,never,"Ich hab noch nie beim Durchscrollen eines Profils aus Versehen einen Videoanruf gestartet.",false
+Bisschen Spicy,never,"Ich hab noch nie beim ersten Date den ersten Kuss gewagt.",false
+Bisschen Spicy,never,"Ich hab noch nie beim Flaschendrehen gehofft, dass die Flasche auf eine bestimmte Person zeigt.",false
+Bisschen Spicy,never,"Ich hab noch nie ein geheimes Tagebuch mit Schloss geführt.",false
+Bisschen Spicy,never,"Ich hab noch nie den Faden verloren, nur weil mich jemand angelächelt hat.",false
+Bisschen Spicy,never,"Ich bin noch nie absichtlich irgendwo vorbeigelaufen, nur weil mein Crush dort war.",false
+Bisschen Spicy,never,"Ich hab noch nie heimlich die Playlist von jemandem gehört, um die Person besser zu verstehen.",false
+Bisschen Spicy,never,"Ich hab noch nie einen Chat-Screenshot zur Analyse an Freunde geschickt.",false
+Bisschen Spicy,never,"Ich hab noch nie jemandem meine Nummer auf einen Zettel geschrieben.",false
+Bisschen Spicy,never,"Ich hab noch nie auf ein Kompliment so peinlich reagiert, dass ich nachts noch daran denke.",false
+Bisschen Spicy,never,"Ich hab noch nie ein Lied an jemanden geschickt, statt zu sagen, was ich fühle.",false
+Bisschen Spicy,never,"Ich hab noch nie einen Fake-Notfall organisiert, um von einem Date wegzukommen.",false
+Bisschen Spicy,never,"Ich bin noch nie beim heimlichen Telefonieren unter der Bettdecke erwischt worden.",false
+Bisschen Spicy,never,"Ich hab noch nie einen Crush gehabt, von dem am Ende die ganze Klasse wusste.",false
+Bisschen Spicy,never,"Ich hab noch nie jemandem aus Eifersucht entfolgt.",false
+Bisschen Spicy,never,"Ich hab noch nie meinen Vornamen mit dem Nachnamen meines Crushs ausprobiert.",false
+Bisschen Spicy,never,"Ich hab noch nie jemanden aus dieser Runde heimlich attraktiv gefunden.",false
+Spicy (18+),never,"Ich hab noch nie jemanden mit nach Hause genommen, den ich am selben Abend kennengelernt hab.",false
+Spicy (18+),never,"Ich hatte noch nie einen One-Night-Stand.",false
+Spicy (18+),never,"Ich hab noch nie ein Nacktfoto verschickt.",false
+Spicy (18+),never,"Ich hab noch nie Dirty Talk ausprobiert.",false
+Spicy (18+),never,"Ich hab noch nie einen Knutschfleck mit Make-up oder Schal versteckt.",false
+Spicy (18+),never,"Ich hab noch nie im Bett eine Augenbinde ausprobiert.",false
+Spicy (18+),never,"Ich war noch nie in einem Sexshop.",false
+Spicy (18+),never,"Ich hab noch nie mit jemandem geschlafen, dessen Nachnamen ich erst Wochen später erfahren hab.",false
+Spicy (18+),never,"Ich hatte noch nie Sex an einem Ort, an dem man uns hätte erwischen können.",false
+Spicy (18+),never,"Ich hatte noch nie eine Freundschaft plus.",false
+Spicy (18+),never,"Ich hab noch nie nach einer Trennung noch mal mit der Person geschlafen.",false
+Spicy (18+),never,"Ich hab noch nie mit meinen Eltern einen Film geschaut, in dem plötzlich eine Sexszene kam.",false
+Spicy (18+),never,"Ich hab noch nie ein Sexspielzeug gekauft.",false
+Spicy (18+),never,"Ich hab noch nie ein Rollenspiel im Bett ausprobiert.",false
+Spicy (18+),never,"Ich hab noch nie beim Umzug gebetet, dass eine bestimmte Schublade zubleibt.",false
+Spicy (18+),never,"Ich hab noch nie einen Orgasmus vorgetäuscht.",false
+Spicy (18+),never,"Ich bin noch nie wegen Sex zu spät zur Arbeit oder zur Uni gekommen.",false
+Spicy (18+),never,"Ich hab noch nie mit jemandem aus dieser Runde rumgemacht.",false
+Spicy (18+),never,"Ich hab noch nie panisch Fotos weggewischt, als jemand durch meine Galerie scrollen wollte.",false
+Spicy (18+),never,"Ich hab noch nie eine eindeutige Nachricht in den falschen Chat geschickt.",false
+Spicy (18+),never,"Ich hab noch nie Ärger mit den Nachbarn bekommen, weil wir im Schlafzimmer zu laut waren.",false
+Spicy (18+),never,"Ich hab noch nie Strip-Poker gespielt.",false
+Spicy (18+),never,"Ich war noch nie nackt im Meer.",false
+Spicy (18+),never,"Ich hab noch nie ein Date nach der Vorspeise beendet, weil wir beide lieber nach Hause wollten.",false
+Spicy (18+),never,"Ich hab noch nie eine Massage angeboten, bei der es eigentlich um etwas ganz anderes ging.",false
+Spicy (18+),never,"Ich hab noch nie mit jemandem zusammen Pornos geschaut.",false
+Spicy (18+),never,"Ich hab noch nie ein erotisches Buch in der Bahn gelesen.",false
+Spicy (18+),never,"Ich hatte noch nie einen heißen Traum über jemanden, den ich am nächsten Tag sehen musste.",false
+Spicy (18+),never,"Ich hatte noch nie Sex unter der Dusche.",false
+Spicy (18+),never,"Ich hab noch nie eine Dating-App nur für ein schnelles Treffen benutzt.",false
+Spicy (18+),never,"Ich hab noch nie ganz offen gesagt, was ich im Bett will.",false
+Spicy (18+),never,"Ich hab noch nie Unterwäsche nur für ein Date gekauft.",false
+Spicy (18+),never,"Ich hab noch nie Sahne für etwas anderes als Kuchen benutzt.",false
+Spicy (18+),never,"Ich hab noch nie mitten im Sex einen Lachanfall bekommen.",false
+Spicy (18+),never,"Ich hab noch nie mit jemandem geschlafen, den ich vorher nur aus dem Internet kannte.",false
+Spicy (18+),never,"Ich hab noch nie bei mir einen Kink entdeckt, der mich selbst überrascht hat.",false
+Spicy (18+),never,"Ich bin noch nie neben jemandem aufgewacht und musste erst überlegen, wo ich bin.",false
+Spicy (18+),never,"Ich hab noch nie auf einer Hausparty ein fremdes Schlafzimmer für mehr als Jacken benutzt.",false
+Spicy (18+),never,"Ich hatte noch nie eine Urlaubsaffäre.",false
+Spicy (18+),never,"Ich hab noch nie jemanden mit einem Anmachspruch rumgekriegt.",false
+Tiefgründig,never,"Ich hab noch nie mit jemandem Schluss gemacht, den ich noch geliebt hab.",false
+Tiefgründig,never,"Ich bin noch nie allein in ein anderes Land gereist.",false
+Tiefgründig,never,"Ich hab noch nie einen Brief geschrieben, um mich bei jemandem zu entschuldigen.",false
+Tiefgründig,never,"Ich hab noch nie vor Freude geweint.",false
+Tiefgründig,never,"Ich hab noch nie meine Eltern weinen sehen.",false
+Tiefgründig,never,"Ich hab noch nie eine große Entscheidung nur aus dem Bauch heraus getroffen.",false
+Tiefgründig,never,"Ich hab noch nie einen Job gekündigt, bevor ich den nächsten hatte.",false
+Tiefgründig,never,"Ich hab noch nie jemandem verziehen, nur damit ich selbst meine Ruhe hab.",false
+Tiefgründig,never,"Ich hab noch nie eine Nacht durchgeredet, bis die Sonne aufging.",false
+Tiefgründig,never,"Ich hab noch nie als Erstes „Ich liebe dich“ gesagt.",false
+Tiefgründig,never,"Ich hab noch nie einen Menschen vermisst, den ich kaum kannte.",false
+Tiefgründig,never,"Ich bin noch nie für einen Menschen in eine andere Stadt gezogen.",false
+Tiefgründig,never,"Ich hab noch nie einen Rat bekommen, der mein Leben verändert hat.",false
+Tiefgründig,never,"Ich hab noch nie einer fremden Person mehr anvertraut als meinen engsten Freunden.",false
+Tiefgründig,never,"Ich hab noch nie etwas zu jemandem gesagt, das ich bis heute bereue.",false
+Tiefgründig,never,"Ich hab noch nie meinen Eltern gesagt, wofür ich ihnen dankbar bin.",false
+Tiefgründig,never,"Ich war noch nie allein essen und hab es richtig genossen.",false
+Tiefgründig,never,"Ich hab noch nie ein Hobby aufgegeben, das früher mein Ein und Alles war.",false
+Tiefgründig,never,"Ich hab noch nie alte Tagebücher gelesen und mich selbst kaum wiedererkannt.",false
+Tiefgründig,never,"Ich hab noch nie jemandem ein Geheimnis anvertraut, das dann weitererzählt wurde.",false
+Tiefgründig,never,"Ich hab noch nie etwas gemacht, gerade weil ich Angst davor hatte.",false
+Tiefgründig,never,"Ich hab noch nie eine Entscheidung getroffen, die alle falsch fanden, und am Ende recht behalten.",false
+Tiefgründig,never,"Ich hab noch nie einer Person aus dieser Runde gesagt, wie wichtig sie mir ist.",false
+Tiefgründig,never,"Ich hab noch nie meine Meinung zu einem großen Thema komplett geändert.",false
+Tiefgründig,never,"Ich hab mich noch nie bewusst gegen etwas Sicheres entschieden.",false
+Tiefgründig,never,"Ich hab noch nie richtig Heimweh gehabt.",false
+Tiefgründig,never,"Ich hab noch nie eine ganze Woche komplett offline verbracht.",false
+Tiefgründig,never,"Ich hab noch nie gemerkt, wie eine Freundschaft einfach leise auseinandergeht.",false
+Tiefgründig,never,"Ich hab noch nie etwas geschafft, das mir vorher kaum jemand zugetraut hat.",false
+Tiefgründig,never,"Ich hab noch nie meinen Lebensplan komplett über den Haufen geworfen.",false
+Tiefgründig,never,"Ich hab noch nie einem Kind etwas erklärt und dabei selbst etwas verstanden.",false
+Tiefgründig,never,"Ich hab noch nie in den Sternenhimmel geschaut und mich ganz klein gefühlt.",false
+Tiefgründig,never,"Ich hab noch nie jemanden völlig falsch eingeschätzt und mich später dafür entschuldigt.",false
+Tiefgründig,never,"Ich hab noch nie einen Brief an mein zukünftiges Ich geschrieben.",false
+Tiefgründig,never,"Ich hab noch nie jemandem etwas jahrelang nachgetragen.",false
+Tiefgründig,never,"Ich hab noch nie gelogen, um jemanden zu schützen.",false
+Tiefgründig,never,"Ich hab noch nie einen Moment erlebt, in dem ich dachte: Genau so soll mein Leben sein.",false
+Tiefgründig,never,"Ich hab noch nie Angst vor dem Älterwerden gehabt.",false
+Tiefgründig,never,"Ich hab noch nie etwas getan, nur damit meine Eltern stolz auf mich sind.",false
+Tiefgründig,never,"Ich hab noch nie etwas ausgesprochen, das ich jahrelang mit mir herumgetragen hab.",false
+Alk/Kiffen,never,"Ich hab noch nie betrunken allen in der Runde gesagt, wie lieb ich sie hab.",false
+Alk/Kiffen,never,"Ich hab noch nie nachts betrunken meinen Döner fallen lassen und ihn trotzdem gegessen.",false
+Alk/Kiffen,never,"Ich hab noch nie high vor dem offenen Kühlschrank gestanden und vergessen, was ich wollte.",false
+Alk/Kiffen,never,"Ich hab noch nie betrunken versucht, die falsche Haustür aufzuschließen.",false
+Alk/Kiffen,never,"Ich hab noch nie betrunken ungefragt eine Rede auf einer Feier gehalten.",false
+Alk/Kiffen,never,"Ich hab noch nie am Morgen danach meinen Chatverlauf gelesen und mich geschämt.",false
+Alk/Kiffen,never,"Ich hab noch nie betrunken meine Eltern angerufen.",false
+Alk/Kiffen,never,"Ich hab noch nie high einen Lachflash wegen eines einzigen Wortes bekommen.",false
+Alk/Kiffen,never,"Ich hab noch nie high eine Doku geschaut und alles für total tiefgründig gehalten.",false
+Alk/Kiffen,never,"Ich hab noch nie einen Kater mit einem Konterbier bekämpft.",false
+Alk/Kiffen,never,"Ich bin noch nie auf einer Party in der Badewanne eingeschlafen.",false
+Alk/Kiffen,never,"Ich hab noch nie betrunken eine Sprachnachricht geschickt, die ich nüchtern sofort gelöscht hätte.",false
+Alk/Kiffen,never,"Ich hab noch nie beim Trinkspiel geschummelt.",false
+Alk/Kiffen,never,"Ich hab noch nie morgens aufs Konto geschaut und mich gefragt, was ich gestern alles bezahlt hab.",false
+Alk/Kiffen,never,"Ich hab noch nie auf einer Clubtoilette eine neue beste Freundschaft geschlossen.",false
+Alk/Kiffen,never,"Ich hab noch nie betrunken auf dem Heimweg so laut gesungen, dass Fenster aufgingen.",false
+Alk/Kiffen,never,"Ich bin noch nie mit einer fremden Jacke von einer Party nach Hause gegangen.",false
+Alk/Kiffen,never,"Ich hab noch nie betrunken plötzlich nur noch Englisch geredet.",false
+Alk/Kiffen,never,"Ich hab noch nie im Urlaub selbstgebrannten Schnaps probiert.",false
+Alk/Kiffen,never,"Ich hab noch nie so getan, als würde ich mich mit Gras auskennen.",false
+Alk/Kiffen,never,"Ich hatte noch nie einen Filmriss.",false
+Alk/Kiffen,never,"Ich hab noch nie einen ganzen Sonntag wegen eines Katers im Bett verbracht.",false
+Alk/Kiffen,never,"Ich hab noch nie auf einer Feier Rotwein auf einen hellen Teppich gekippt.",false
+Alk/Kiffen,never,"Ich hab noch nie „Heute trink ich nichts“ gesagt und dann die erste Runde Shots bestellt.",false
+Alk/Kiffen,never,"Ich hab noch nie betrunken ein Taxi für einen Weg von fünf Minuten genommen.",false
+Alk/Kiffen,never,"Ich hab noch nie high ein ernstes Gespräch mit einer Katze geführt.",false
+Alk/Kiffen,never,"Ich hab noch nie betrunken versucht, zwei Leute zu verkuppeln.",false
+Alk/Kiffen,never,"Ich bin noch nie betrunken barfuß nach Hause gelaufen, die Schuhe in der Hand.",false
+Alk/Kiffen,never,"Ich hab noch nie betrunken der ganzen Bar eine Runde ausgegeben.",false
+Alk/Kiffen,never,"Ich hab noch nie Bier aus einem Schuh getrunken.",false
+Alk/Kiffen,never,"Ich hab noch nie betrunken eine Geschäftsidee gehabt, die mir nüchtern peinlich war.",false
+Alk/Kiffen,never,"Ich hab noch nie konsequent nach jedem Drink ein Glas Wasser getrunken.",false
+Alk/Kiffen,never,"Ich hab noch nie betrunken mit Fremden an der Bar über Politik gestritten.",false
+Alk/Kiffen,never,"Ich hab noch nie high ein Lied gehört und gedacht, ich höre es zum ersten Mal richtig.",false
+Alk/Kiffen,never,"Ich hab noch nie einer betrunkenen Person das Handy abgenommen, bevor sie etwas Dummes schreibt.",false
+Alk/Kiffen,never,"Ich hab noch nie Wodka mit Wasser verwechselt.",false
+Alk/Kiffen,never,"Ich hab noch nie ein Glas aus einer Bar als Andenken mitgenommen.",false
+Alk/Kiffen,never,"Ich hab noch nie verkatert eine Prüfung geschrieben.",false
+Alk/Kiffen,never,"Ich hab noch nie betrunken Selfies mit Fremden gemacht, an die ich mich heute kaum erinnere.",false
+Alk/Kiffen,never,"Ich hab noch nie high beim Klingeln des Lieferdienstes Panik bekommen.",false
+Partyyyy,never,"Ich hab noch nie auf einem Tisch getanzt.",false
+Partyyyy,never,"Ich hab noch nie eine Party bis zum Frühstück durchgemacht.",false
+Partyyyy,never,"Ich hab mich noch nie uneingeladen auf eine Party geschmuggelt.",false
+Partyyyy,never,"Ich hab noch nie auf einer fremden Party heimlich die Playlist übernommen.",false
+Partyyyy,never,"Ich hab noch nie ein Kostüm getragen, das alle für etwas völlig anderes gehalten haben.",false
+Partyyyy,never,"Ich bin noch nie mit Klamotten in einen Pool gesprungen.",false
+Partyyyy,never,"Ich hab noch nie beim Karaoke ein Lied gewählt und dann gemerkt, dass ich nur den Refrain kann.",false
+Partyyyy,never,"Ich hab noch nie eine Polonaise angeführt.",false
+Partyyyy,never,"Ich hab noch nie eine ganze Party lang in der Küche gestanden.",false
+Partyyyy,never,"Ich bin noch nie so früh auf eine Party gekommen, dass ich beim Aufbauen helfen musste.",false
+Partyyyy,never,"Ich hab noch nie eine Party gegeben, bei der die Polizei geklingelt hat.",false
+Partyyyy,never,"Ich hab noch nie auf einer Hochzeit den Brautstrauß gefangen.",false
+Partyyyy,never,"Ich bin noch nie in einem Tanzkreis in die Mitte gegangen und hab eine Show abgezogen.",false
+Partyyyy,never,"Ich hab noch nie einen heimlichen Abgang von einer Party gemacht.",false
+Partyyyy,never,"Ich hab noch nie nach einer Party auf einem fremden Sofa übernachtet.",false
+Partyyyy,never,"Ich hab noch nie den Countdown an Silvester auf dem Klo verpasst.",false
+Partyyyy,never,"Ich hab noch nie auf einem Konzert auf den Schultern von jemandem gesessen.",false
+Partyyyy,never,"Ich bin noch nie auf einem Konzert über die Menge gesurft.",false
+Partyyyy,never,"Ich hab noch nie auf einem Festival im Matsch getanzt.",false
+Partyyyy,never,"Ich hab noch nie ein Kostüm in letzter Minute aus Alufolie gebaut.",false
+Partyyyy,never,"Ich hab noch nie beim DJ dreimal dasselbe Lied gewünscht.",false
+Partyyyy,never,"Ich hab noch nie beim Limbo gewonnen.",false
+Partyyyy,never,"Ich hab noch nie auf einer Party mehr Zeit mit dem Haustier verbracht als mit den Gästen.",false
+Partyyyy,never,"Ich hab noch nie auf einem Geburtstag eine Wasserbombenschlacht angefangen.",false
+Partyyyy,never,"Ich hab noch nie eine Überraschungsparty aus Versehen verraten.",false
+Partyyyy,never,"Ich hab noch nie Wochen nach einer Party noch Konfetti in meiner Tasche gefunden.",false
+Partyyyy,never,"Ich hab noch nie bei „Atemlos“ lauter mitgesungen, als mir lieb war.",false
+Partyyyy,never,"Ich hab noch nie die Nachbarn eingeladen, damit sie sich später schlecht beschweren können.",false
+Partyyyy,never,"Ich bin noch nie mit Glitzer im Gesicht zur Arbeit oder zur Schule gegangen.",false
+Partyyyy,never,"Ich hab noch nie ein Partyspiel so ernst genommen, dass es Streit gab.",false
+Partyyyy,never,"Ich hab noch nie nach einer Party beim Aufräumen einen fremden Schuh gefunden.",false
+Partyyyy,never,"Ich hab noch nie länger an der Garderobe gewartet, als ich danach getanzt hab.",false
+Partyyyy,never,"Ich bin noch nie an einer Clubtür abgewiesen worden.",false
+Partyyyy,never,"Ich hab noch nie auf einer Party eine Luftgitarren-Einlage mit Knierutscher hingelegt.",false
+Partyyyy,never,"Ich hab noch nie eine Party geschmissen, während meine Eltern im Urlaub waren.",false
+Partyyyy,never,"Ich hab noch nie mitten in der Nacht Pizza für die ganze Party bestellt.",false
+Partyyyy,never,"Ich hab noch nie ein Gesellschaftsspiel ausgepackt, als alle anderen tanzen wollten.",false
+Partyyyy,never,"Ich hab noch nie mit Freunden einen Gruppentanz für eine Feier einstudiert.",false
+Partyyyy,never,"Ich hab noch nie „Nur noch ein Lied“ gesagt und bin dann noch drei Stunden geblieben.",false
+Partyyyy,never,"Ich hab noch nie ein Lied aufgelegt, bei dem sofort alle von der Tanzfläche gegangen sind.",false

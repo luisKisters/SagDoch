@@ -10,7 +10,7 @@ import { getLandingData } from "../_lib/content";
 
 export default async function LandingPage() {
   const { packs, questionCount } = await getLandingData();
-  // 576 -> „Über 550“, bleibt wahr, auch wenn ein paar Fragen wegfallen.
+  // 861 -> „Über 850“, bleibt wahr, auch wenn ein paar Fragen wegfallen.
   const rounded = Math.floor(questionCount / 50) * 50;
 
   return (
@@ -19,8 +19,8 @@ export default async function LandingPage() {
         <div className={s.enter}>
           <h1 className={s.h1}>SagDoch</h1>
           <p className={s.lead}>
-            Wahrheit oder Pflicht fürs Handy. Namen eintragen, Pack wählen,
-            losspielen.
+            Wahrheit oder Pflicht und Ich hab noch nie fürs Handy. Spiel wählen,
+            Pack wählen, losspielen.
           </p>
           <SampleTasks />
         </div>
@@ -39,8 +39,9 @@ export default async function LandingPage() {
       <Band tone="mint" label="Was ist SagDoch">
         <h2 className={s.h2}>Was ist SagDoch?</h2>
         <p className={s.sectionNote}>
-          Ein Partyspiel im Browser. Du trägst die Namen ein, die App sagt, wer
-          dran ist und ob Wahrheit oder Pflicht kommt. Mehr braucht es nicht.
+          Ein Partyspiel im Browser. Bei Wahrheit oder Pflicht sagt die App, wer
+          dran ist und was kommt. Bei Ich hab noch nie zeigt sie einen Satz, und
+          wer es schon mal gemacht hat, gibt es zu. Mehr braucht es nicht.
         </p>
         <FactRows />
       </Band>
@@ -48,8 +49,8 @@ export default async function LandingPage() {
       <Band tone="pink" label="Packs">
         <h2 className={s.h2}>Die Packs</h2>
         <p className={s.sectionNote}>
-          Über {rounded} Fragen in {packs.length} Packs. Du wählst vor jeder
-          Runde.
+          Über {rounded} Fragen und Sprüche in {packs.length} Packs. Du wählst
+          vor jeder Runde.
         </p>
         <PackList packs={packs} />
       </Band>

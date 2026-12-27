@@ -8,7 +8,7 @@ import { checkDatabaseCompatibility, clearOldDatabase } from "@/lib/db";
  * Erkennt eine zu alte lokale Datenbank und liefert die Daten für das
  * Reset-Modal. `ok` ist true, sobald die Seite normal laden darf.
  */
-export function useDbGuard() {
+export function useDbGuard(afterReset = "/setup/players") {
   const router = useRouter();
   const [checked, setChecked] = useState(false);
   const [needsReset, setNeedsReset] = useState(false);
@@ -32,8 +32,8 @@ export function useDbGuard() {
       console.error("Error clearing database:", error);
     }
     setNeedsReset(false);
-    router.push("/setup/players");
-  }, [router]);
+    router.push(afterReset);
+  }, [router, afterReset]);
 
   return { ok: checked && !needsReset, needsReset, confirmReset };
 }

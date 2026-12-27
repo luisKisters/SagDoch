@@ -3,10 +3,7 @@
 import React, { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { KeyRound } from "lucide-react";
-import ThreeBand from "@/components/ThreeBand";
-import ScrollList from "@/components/ScrollList";
-import FitText from "@/components/FitText";
-import PackCard, { PackPills } from "@/components/PackCard";
+import PackScreen from "@/components/PackScreen";
 import ActionRow from "@/components/ActionRow";
 import DatabaseResetModal from "@/components/DatabaseResetModal";
 import {
@@ -19,23 +16,10 @@ import {
   updateUserProfile,
 } from "@/lib/db";
 import { resetShownHistory } from "@/lib/task";
+import { sortPacks } from "@/app/_game/game";
 import { useDbGuard } from "@/app/_game/useDbGuard";
 
 const BST_CODE = "BST";
-
-// Reihenfolge wie in packs.csv (IndexedDB liefert nach id sortiert).
-const PACK_ORDER = [
-  "entspannt",
-  "bisschen-spicy",
-  "spicy-18",
-  "tiefgruendig",
-  "alk-kiffen",
-  "partyyyy",
-];
-const orderOf = (p: Pack) => {
-  const i = PACK_ORDER.indexOf(p.id);
-  return i === -1 ? PACK_ORDER.length : i;
-};
 
 function PacksScreen() {
   const router = useRouter();
@@ -55,9 +39,7 @@ function PacksScreen() {
     const profile = await getUserProfile();
     const withHidden = includeHidden ?? !!profile?.bst_code_activated;
     setBstUnlocked(withHidden);
-    const list = (await getAllPacks(withHidden)).sort(
-      (a, b) => orderOf(a) - orderOf(b) || a.name.localeCompare(b.name, "de")
-    );
+    const list = sortPacks(await getAllPacks(withHidden));
     setPacks(list);
     setSelected((cur) => {
       const saved = getGameSession().pack_name;
@@ -84,7 +66,7 @@ function PacksScreen() {
 
   const select = (pack: Pack) => {
     setSelected(pack.name);
-    saveGameSession({ pack_name: pack.name });
+    saveGameSession({ pack_name: pack.name }, { played: false });
   };
 
   const submitCode = async () => {
@@ -138,84 +120,46 @@ function PacksScreen() {
 
   return (
     <>
-      <ThreeBand
-        screen="packs"
+      <PackScreen
+        packs={packs}
+        loaded={loaded}
+        selected={selected}
+        onSelect={select}
+        onStart={start}
         back={{
           label: "Zurück",
           href: fromPause ? "/setup/players?from=pause" : "/setup/players",
         }}
-        title="Pack wählen"
-        top={
-          current ? (
-            <div className="sd-big" data-slot="content">
-              <div className="sd-grp" key={current.name}>
-                <FitText
-                  className="sd-t sd-sh sd-swap-scale"
-                  style={{ fontSize: "clamp(30px, 8vw, 48px)" }}
-                >
-                  {current.name}
-                </FitText>
-                <div className="sd-s" style={{ maxWidth: 420, opacity: 0.9 }}>
-                  {current.description}
-                </div>
-                <div style={{ marginTop: 12 }}>
-                  <PackPills pack={current} />
-                </div>
-              </div>
-            </div>
-          ) : (
-            <div className="sd-big">
-              <div className="sd-s">
-                {loaded ? "Keine Packs gefunden" : "Lade…"}
-              </div>
-            </div>
-          )
-        }
-        bottom={
-          <ScrollList
-            data-slot="option"
-            style={{ paddingTop: 16 }}
-            watch={packs.length + (showCode ? 1 : 0)}
-          >
-            {packs.map((p) => (
-              <PackCard
-                key={p.id}
-                pack={p}
-                selected={p.name === selected}
-                onSelect={() => select(p)}
+        watch={packs.length + (showCode ? 1 : 0)}
+      >
+        {loaded && !bstUnlocked && !showCode && (
+          <ActionRow
+            icon={<KeyRound strokeWidth={2.2} aria-hidden />}
+            label="Geheimer Code?"
+            onClick={() => setShowCode(true)}
+          />
+        )}
+        {showCode && (
+          <>
+            <div className="sd-arow-input">
+              <input
+                ref={codeRef}
+                value={code}
+                onChange={(e) => setCode(e.target.value.toUpperCase())}
+                onKeyDown={(e) => e.key === "Enter" && submitCode()}
+                placeholder="Code…"
+                aria-label="Geheimer Code"
+                autoComplete="off"
+                autoCapitalize="characters"
               />
-            ))}
-            {loaded && !bstUnlocked && !showCode && (
-              <ActionRow
-                icon={<KeyRound strokeWidth={2.2} aria-hidden />}
-                label="Geheimer Code?"
-                onClick={() => setShowCode(true)}
-              />
-            )}
-            {showCode && (
-              <>
-                <div className="sd-arow-input">
-                  <input
-                    ref={codeRef}
-                    value={code}
-                    onChange={(e) => setCode(e.target.value.toUpperCase())}
-                    onKeyDown={(e) => e.key === "Enter" && submitCode()}
-                    placeholder="Code…"
-                    aria-label="Geheimer Code"
-                    autoComplete="off"
-                    autoCapitalize="characters"
-                  />
-                  <button type="button" className="sd-tap" onClick={submitCode}>
-                    OK
-                  </button>
-                </div>
-                {codeError && <div className="sd-error">{codeError}</div>}
-              </>
-            )}
-          </ScrollList>
-        }
-        next={{ label: "Los", onClick: start, disabled: !current }}
-      />
+              <button type="button" className="sd-tap" onClick={submitCode}>
+                OK
+              </button>
+            </div>
+            {codeError && <div className="sd-error">{codeError}</div>}
+          </>
+        )}
+      </PackScreen>
       <DatabaseResetModal
         isOpen={guard.needsReset}
         onConfirm={guard.confirmReset}
