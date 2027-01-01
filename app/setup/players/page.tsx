@@ -37,6 +37,7 @@ function PlayersScreen() {
   const [fresh, setFresh] = useState<number | null>(null);
   const [toast, setToast] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const adding = useRef(false);
   const toastTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   useEffect(() => {
@@ -77,6 +78,9 @@ function PlayersScreen() {
     if (players.some((p) => p.name.toLowerCase() === name.toLowerCase())) {
       return showToast(`${name} gibt es schon`);
     }
+    // Solange die Liste lädt oder speichert, käme derselbe Name doppelt hinein.
+    if (!loaded || adding.current) return;
+    adding.current = true;
     try {
       const id = await addPlayer({ name, gender: "", sexuality: "" });
       const player: Player = {
@@ -95,6 +99,8 @@ function PlayersScreen() {
     } catch (error) {
       console.error("Error adding player:", error);
       showToast("Das hat nicht geklappt");
+    } finally {
+      adding.current = false;
     }
   };
 

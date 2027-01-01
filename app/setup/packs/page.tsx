@@ -67,7 +67,7 @@ function PacksScreen() {
   const select = (pack: Pack) => {
     setSelected(pack.name);
     // Im laufenden Spiel zählt die Wahl erst mit „Los“, Zurück ändert nichts.
-    if (!fromPause) saveGameSession({ pack_name: pack.name }, { played: false });
+    if (!getGameSession().playing) saveGameSession({ pack_name: pack.name }, { played: false });
   };
 
   const submitCode = async () => {
