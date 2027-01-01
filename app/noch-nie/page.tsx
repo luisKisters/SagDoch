@@ -25,7 +25,7 @@ export default function NeverPage() {
       router.replace("/noch-nie/packs");
       return;
     }
-    setGame(s);
+    setGame(saveNeverSession({})); // auch mit Zurück geöffnet ist es das zuletzt gespielte Spiel
   }, [router]);
 
   const next = async () => {

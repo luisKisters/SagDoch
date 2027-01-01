@@ -75,6 +75,7 @@ export default function PlayPage() {
           router.replace("/game/task");
           return;
         }
+        saveGameSession({}); // auch mit Zurück geöffnet ist es das zuletzt gespielte Spiel
         let phase = session.phase;
         if (!cur) {
           cur = list[0];
