@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: { absolute: "SagDoch – Wahrheit oder Pflicht für die Runde" },
+  title: { absolute: "SagDoch – Wahrheit oder Pflicht und Ich hab noch nie" },
   description:
-    "Wahrheit oder Pflicht im Browser. Kostenlos, ohne Anmeldung, mit mehreren Packs. Läuft auf dem Handy und lässt sich als App installieren.",
+    "Wahrheit oder Pflicht und Ich hab noch nie im Browser. Kostenlos, ohne Anmeldung, mit mehreren Packs. Läuft auf dem Handy und lässt sich als App installieren.",
 };
 
 export default function LandingLayout({

@@ -45,6 +45,7 @@ export default function TaskPage() {
           router.replace("/play");
           return;
         }
+        saveGameSession({}); // auch mit Zurück geöffnet ist es das zuletzt gespielte Spiel
         setPlayers(list);
         setCurrent(cur);
         setTask(s.task);

@@ -13,7 +13,7 @@ const APP_NAME = "SagDoch";
 const APP_DEFAULT_TITLE = "SagDoch - Partyspiele";
 const APP_TITLE_TEMPLATE = "%s - SagDoch";
 const APP_DESCRIPTION =
-  "Verschiedene Partyspiele wie Wahrheit oder Pflicht, Wer hat noch nie, und mehr für deine nächste Party";
+  "Verschiedene Partyspiele wie Wahrheit oder Pflicht, Ich hab noch nie, und mehr für deine nächste Party";
 
 export const metadata: Metadata = {
   applicationName: APP_NAME,
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
-    title: APP_DEFAULT_TITLE,
+    title: APP_NAME, // Name unter dem Icon auf dem iPhone
   },
   formatDetection: {
     telephone: false,

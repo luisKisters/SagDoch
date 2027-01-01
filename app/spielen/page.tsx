@@ -4,17 +4,17 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import ThreeBand from "@/components/ThreeBand";
 import FitText from "@/components/FitText";
-import { hasResumableGame } from "@/lib/db";
+import { resumeHref } from "@/lib/never-game";
 import { markPlayed } from "@/lib/played";
 
-/** Start: Wahrheit oder Pflicht (tippbar) oben, „Ich hab noch nie“ unten (kommt bald). */
+/** Start: Wahrheit oder Pflicht oben, „Ich hab noch nie“ unten, beide tippbar. */
 export default function StartScreen() {
-  const [resume, setResume] = useState(false);
+  const [resume, setResume] = useState<string | null>(null);
   // Im Browser führt Zurück zur Landingpage. In der installierten App gibt es kein Zurück.
   const [inBrowser, setInBrowser] = useState(false);
 
   useEffect(() => {
-    setResume(hasResumableGame());
+    setResume(resumeHref());
     markPlayed();
     const standalone =
       window.matchMedia("(display-mode: standalone)").matches ||
@@ -44,18 +44,22 @@ export default function StartScreen() {
         </Link>
       }
       bottom={
-        <div className="sd-big" data-slot="option" aria-disabled="true">
-          <FitText className="sd-t" style={{ color: "var(--sd-muted)" }}>
+        <Link
+          href="/noch-nie/packs"
+          className="sd-big sd-tap"
+          data-slot="option"
+          aria-label="Ich hab noch nie spielen"
+        >
+          <FitText className="sd-t">
             Ich hab
             <br />
             noch nie
           </FitText>
-          <div className="sd-s">kommt bald</div>
-        </div>
+        </Link>
       }
       next={
         resume
-          ? { label: "Weiterspielen", href: "/play" }
+          ? { label: "Weiterspielen", href: resume }
           : { label: "Spielen", href: "/setup/players" }
       }
     />

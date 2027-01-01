@@ -12,7 +12,8 @@
  *    sodass die UI Namen als Text rendern kann (kein dangerouslySetInnerHTML mit Spielernamen).
  */
 import { getAllPlayers, getQuestionsForPack } from "./db";
-import type { Player, Question } from "./db";
+import type { Player, Question, QuestionType } from "./db";
+import { NEVER_PATTERN } from "./never-pattern";
 import { getRandomTargetPlayer, getTargetPlayers } from "./targeting";
 
 export type TaskPart =
@@ -97,6 +98,25 @@ export interface PickResult {
   newLap: boolean;
 }
 
+/** Zufällige Frage, die noch nicht dran war. Sind alle durch, beginnt eine neue Runde. `pool` darf nicht leer sein. */
+export function pickFresh(
+  pool: Question[],
+  seen: string[]
+): { question: Question; newLap: boolean } {
+  const seenSet = new Set(seen);
+  let candidates = pool.filter((q) => !seenSet.has(questionKey(q)));
+  const newLap = candidates.length === 0;
+  if (newLap) {
+    // Neue Runde: alles wieder erlaubt, außer direkt die zuletzt gestellte (falls es Alternativen gibt).
+    const withoutLast = pool.filter((q) => questionKey(q) !== seen[0]);
+    candidates = withoutLast.length > 0 ? withoutLast : pool;
+  }
+  return {
+    question: candidates[Math.floor(Math.random() * candidates.length)],
+    newLap,
+  };
+}
+
 export function pickTask(input: PickInput): PickResult | undefined {
   const { pool, player, players, seen, recentTargetIds } = input;
   if (pool.length === 0) return undefined;
@@ -109,18 +129,7 @@ export function pickTask(input: PickInput): PickResult | undefined {
   const anyoneElse = players.filter((p) => p.id !== player.id);
   if (eligible.length === 0) eligible = pool;
 
-  const seenSet = new Set(seen);
-  const fresh = eligible.filter((q) => !seenSet.has(questionKey(q)));
-  const newLap = fresh.length === 0;
-  let candidates = fresh;
-  if (newLap) {
-    // Neue Runde: alles wieder erlaubt, außer direkt die zuletzt gestellte (falls es Alternativen gibt).
-    const last = seen[0];
-    const withoutLast = eligible.filter((q) => questionKey(q) !== last);
-    candidates = withoutLast.length > 0 ? withoutLast : eligible;
-  }
-
-  const question = candidates[Math.floor(Math.random() * candidates.length)];
+  const { question, newLap } = pickFresh(eligible, seen);
 
   let target: Player | undefined;
   if (question.requires_target) {
@@ -173,7 +182,7 @@ const seenKey = (packName: string, type: string) =>
 
 export function recordShown(
   packName: string,
-  type: "truth" | "dare",
+  type: QuestionType,
   result: PickResult
 ): void {
   const key = seenKey(packName, type);
@@ -191,17 +200,19 @@ export function recordShown(
   }
 }
 
-/** Neues Spiel: Verlauf löschen. */
+/** Neues Spiel Wahrheit oder Pflicht: Verlauf löschen. Der von „Ich hab noch nie“ bleibt. */
 export function resetShownHistory(): void {
+  const isOurs = (k: string) =>
+    k === TARGETS_KEY || (k.startsWith(SEEN_PREFIX) && !k.endsWith("|never"));
   try {
     const drop: string[] = [];
     for (let i = 0; i < sessionStorage.length; i++) {
       const k = sessionStorage.key(i);
-      if (k && (k.startsWith(SEEN_PREFIX) || k === TARGETS_KEY)) drop.push(k);
+      if (k && isOurs(k)) drop.push(k);
     }
     drop.forEach((k) => sessionStorage.removeItem(k));
   } catch {}
-  memory.clear();
+  for (const k of [...memory.keys()]) if (isOurs(k)) memory.delete(k);
 }
 
 // ---------------------------------------------------------------------------
@@ -248,4 +259,21 @@ export async function getNextTask(args: {
     parts,
     text: parts.map((p) => p.text).join(""),
   };
+}
+
+/** Nächster Spruch für „Ich hab noch nie“. Braucht keine Spieler:innen. */
+export async function getNextStatement(
+  packName: string
+): Promise<string | undefined> {
+  const pool = await getQuestionsForPack(packName, "never");
+  if (pool.length === 0) return undefined;
+  const result = pickFresh(pool, readList<string>(seenKey(packName, "never")));
+  recordShown(packName, "never", result);
+  return result.question.text_template;
+}
+
+/** „Ich hab noch nie | im Kino geweint.“ in Überschrift und Rest teilen. */
+export function splitStatement(text: string): { head: string; rest: string } {
+  const m = NEVER_PATTERN.exec(text);
+  return m ? { head: m[1], rest: m[2] } : { head: "Ich hab noch nie", rest: text };
 }

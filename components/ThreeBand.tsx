@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { useEffect, useRef } from "react";
 import Link from "next/link";
 import { ArrowLeft, Pause } from "lucide-react";
 import NextButton, { NextProps } from "./NextButton";
@@ -125,6 +125,16 @@ export default function ThreeBand({
   toast,
   screen,
 }: ThreeBandProps) {
+  // Offline lädt jeder Wechsel die Seite neu. Mit Zurück holt der Browser dann den alten
+  // Screen samt altem Zustand aus dem Speicher, und seine Knöpfe reagieren nicht mehr.
+  useEffect(() => {
+    const onPageShow = (e: PageTransitionEvent) => {
+      if (e.persisted) window.location.reload();
+    };
+    window.addEventListener("pageshow", onPageShow);
+    return () => window.removeEventListener("pageshow", onPageShow);
+  }, []);
+
   return (
     <div className="sd-app" data-screen={screen}>
       <div className={`sd-main sd-enter${hold ? " sd-hold" : ""}`}>

@@ -9,7 +9,7 @@
     "test:task": "tsx scripts/test-task.ts",
     "build": "next build --webpack",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "eslint ."
   },
   "dependencies": {
     "@google/generative-ai": "^0.24.1",
@@ -19,7 +19,7 @@
     "framer-motion": "^12.15.0",
     "idb": "^8.0.3",
     "lucide-react": "^0.511.0",
-    "next": "16.0.7",
+    "next": "16.5.3",
     "papaparse": "^5.5.3",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
